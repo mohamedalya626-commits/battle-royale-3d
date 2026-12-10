@@ -34,6 +34,8 @@ public static class StarterSceneBuilder
         player.AddComponent<ThirdPersonMotor>();
         player.AddComponent<PlayerAnimatorDriver>();
         Health playerHealth = player.AddComponent<Health>();
+        PlayerInventory inventory = player.AddComponent<PlayerInventory>();
+        inventory.health = playerHealth;
 
         GameObject cameraObject = new GameObject("Main Camera");
         cameraObject.tag = "MainCamera";
@@ -49,9 +51,11 @@ public static class StarterSceneBuilder
         weapon.transform.localPosition = new Vector3(0.35f, 1.2f, 0.4f);
         BasicRifle rifle = weapon.AddComponent<BasicRifle>();
         rifle.aimCamera = cam;
+        rifle.inventory = inventory;
         SimpleCombatHUD hud = cameraObject.AddComponent<SimpleCombatHUD>();
         hud.playerHealth = playerHealth;
         hud.rifle = rifle;
+        hud.inventory = inventory;
 
         GameObject dummy = GameObject.CreatePrimitive(PrimitiveType.Cube);
         dummy.name = "Practice Dummy";
@@ -68,12 +72,34 @@ public static class StarterSceneBuilder
         Hitbox headHitbox = head.AddComponent<Hitbox>();
         headHitbox.damageMultiplier = 2f;
 
+        CreateLootPickup("Rifle Ammo Pickup", LootPickup.LootType.RifleAmmo, 30,
+            new Vector3(-2f, 0.65f, 3f));
+        CreateLootPickup("Medkit Pickup", LootPickup.LootType.Medkit, 1,
+            new Vector3(2f, 0.65f, 3f));
+
         new GameObject("Match Flow").AddComponent<MatchFlow>();
         if (!AssetDatabase.IsValidFolder("Assets/Scenes"))
             AssetDatabase.CreateFolder("Assets", "Scenes");
         EditorSceneManager.SaveScene(scene, "Assets/Scenes/StarterTestScene.unity");
         Selection.activeGameObject = player;
         Debug.Log("Starter Test Scene created. Open Assets/Scenes/StarterTestScene.unity and press Play.");
+    }
+
+    private static void CreateLootPickup(string objectName, LootPickup.LootType type,
+        int amount, Vector3 position)
+    {
+        GameObject pickup = GameObject.CreatePrimitive(type == LootPickup.LootType.RifleAmmo
+            ? PrimitiveType.Cube : PrimitiveType.Sphere);
+        pickup.name = objectName;
+        pickup.transform.position = position;
+        pickup.transform.localScale = type == LootPickup.LootType.RifleAmmo
+            ? new Vector3(0.55f, 0.35f, 0.35f) : Vector3.one * 0.55f;
+        Collider pickupCollider = pickup.GetComponent<Collider>();
+        pickupCollider.isTrigger = true;
+        LootPickup loot = pickup.AddComponent<LootPickup>();
+        loot.lootType = type;
+        loot.amount = amount;
+        loot.displayName = type == LootPickup.LootType.RifleAmmo ? "Ammo" : "Medkit";
     }
 }
 #endif
