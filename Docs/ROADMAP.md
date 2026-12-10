@@ -25,7 +25,8 @@
 ## Phase 3 — Battle Royale loop
 - [ ] Lobby and match start
 - [ ] Spawn points and player spawning
-- [ ] Loot pickups and inventory
+- [x] Ammo and medkit pickups with a basic player inventory
+- [x] Reserve-ammo reload and medkit healing
 - [ ] Shrinking safe zone
 - [ ] Elimination and spectating
 - [ ] Match results
