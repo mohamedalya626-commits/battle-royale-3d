@@ -2,35 +2,38 @@
 
 ## Phase 0 — Foundation
 - [x] Clean Unity project structure
-- [x] Third-person movement and orbit camera starter
-- [x] Health, basic hitscan weapon, practice dummy
+- [x] Third-person movement and orbit camera
+- [x] Health, hitscan rifle, ammo and reload
 - [x] Editor-generated test scene
+- [x] Crosshair, health and ammo HUD
+- [x] Aim mode with shoulder camera and strafing
 - [ ] Open in Unity 2022.3.8f1 and verify compilation/play mode
 
 ## Phase 1 — Character
-- Replace capsule with a rigged humanoid
-- Configure Animator Controller: Idle, Walk, Run, Jump, Fall
-- Connect movement parameters to animation
-- Add camera collision and shoulder aim mode
+- [x] Animation driver parameters (Speed, Grounded, VerticalVelocity)
+- [ ] Import a rigged humanoid model
+- [ ] Configure Animator Controller: Idle, Walk, Run, Jump, Fall
+- [ ] Connect and test animation transitions
+- [ ] Tune camera shoulder position and collision against real level geometry
 
 ## Phase 2 — Combat
-- Weapon data/configuration
-- Fire/reload feedback, muzzle flash and impact effects
-- Head/body hit zones and damage multipliers
-- Health UI and ammo UI
+- [ ] Weapon data/configuration
+- [ ] Fire/reload feedback, muzzle flash and impact effects
+- [ ] Head/body hit zones and damage multipliers
+- [ ] Health UI and ammo UI polish
 
 ## Phase 3 — Battle Royale loop
-- Lobby and match start
-- Spawn points and player spawning
-- Loot pickups and inventory
-- Shrinking safe zone
-- Elimination and spectating
-- Match results
+- [ ] Lobby and match start
+- [ ] Spawn points and player spawning
+- [ ] Loot pickups and inventory
+- [ ] Shrinking safe zone
+- [ ] Elimination and spectating
+- [ ] Match results
 
 ## Phase 4 — Online multiplayer
-- Select networking stack only after the offline prototype is stable
-- Server-authoritative health, movement and weapon validation
-- Dedicated server and matchmaking evaluation
+- [ ] Select networking stack after the offline prototype is stable
+- [ ] Server-authoritative health, movement and weapon validation
+- [ ] Dedicated server and matchmaking evaluation
 
 ## Important
-The current foundation is offline/single-player test code. It is not yet network multiplayer and is not a finished battle royale.
+The current foundation is offline/single-player test code. It is not yet network multiplayer and is not a finished battle royale. Unity Editor compilation and Play Mode testing are still pending.
