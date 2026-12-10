@@ -6,6 +6,10 @@ public class BasicRifle : MonoBehaviour
     public float damage = 25f;
     public float range = 120f;
     public int magazineSize = 30;
+    public int startingReserveAmmo = 90;
+    public PlayerInventory inventory;
+    public int ReserveAmmo => inventory != null ? inventory.ReserveAmmo : fallbackReserveAmmo;
+    private int fallbackReserveAmmo;
     public float reloadSeconds = 1.5f;
     public float shotsPerSecond = 8f;
     public LayerMask hitMask = ~0;
@@ -19,6 +23,8 @@ public class BasicRifle : MonoBehaviour
     {
         magazineSize = Mathf.Max(1, magazineSize);
         AmmoInMagazine = magazineSize;
+        if (inventory == null) inventory = GetComponentInParent<PlayerInventory>();
+        fallbackReserveAmmo = Mathf.Max(0, startingReserveAmmo);
         if (aimCamera == null) aimCamera = Camera.main;
     }
 
@@ -53,16 +59,26 @@ public class BasicRifle : MonoBehaviour
 
     public void RequestReload()
     {
-        if (!reloading && AmmoInMagazine < magazineSize)
+        if (!reloading && AmmoInMagazine < magazineSize && ReserveAmmo > 0)
             StartCoroutine(Reload());
     }
 
     private System.Collections.IEnumerator Reload()
     {
         if (reloading || AmmoInMagazine == magazineSize) yield break;
+        int needed = magazineSize - AmmoInMagazine;
+        int available = Mathf.Min(needed, ReserveAmmo);
+        if (available <= 0) yield break;
         reloading = true;
         yield return new WaitForSeconds(Mathf.Max(0f, reloadSeconds));
-        AmmoInMagazine = magazineSize;
+        bool paid = inventory != null ? inventory.TrySpendAmmo(available) : SpendFallbackAmmo(available);
+        if (paid) AmmoInMagazine += available;
         reloading = false;
+    }
+    private bool SpendFallbackAmmo(int amount)
+    {
+        if (fallbackReserveAmmo < amount) return false;
+        fallbackReserveAmmo -= amount;
+        return true;
     }
 }
