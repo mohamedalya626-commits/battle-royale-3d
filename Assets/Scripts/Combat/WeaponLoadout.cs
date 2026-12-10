@@ -36,8 +36,8 @@ public class WeaponLoadout : MonoBehaviour
         for (int i = 0; i < weapons.Count; i++)
         {
             if (weapons[i].weaponName != name) continue;
-            if (inventory != null) inventory.AddAmmo(type == WeaponPickup.WeaponType.Shotgun ? 12 : 30);
-            return false;
+            int bonusAmmo = type == WeaponPickup.WeaponType.Shotgun ? 12 : 30;
+            return inventory != null && inventory.AddAmmo(bonusAmmo) > 0;
         }
         if (weapons.Count >= Mathf.Clamp(maxWeapons, 1, 3)) return false;
 
