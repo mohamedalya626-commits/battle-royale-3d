@@ -1,26 +1,13 @@
-# Automated Unity Validation
+# Validation without a Unity license
 
-This repository includes a GitHub Actions workflow using GameCI to open the project in Unity 2022.3.8f1, compile scripts, and run EditMode smoke tests.
+The GitHub Actions workflow named **Project integrity checks** runs automatically on pushes and pull requests. It does not need Unity installed, a Unity license, a password, or repository secrets.
 
-## One-time setup (Unity Personal)
+It checks that core project files exist and that expected code elements for movement, aiming/camera collision, weapon fire/reload, health, animation parameters, and test-scene generation are present.
 
-The workflow needs a Unity Personal license. It does not need your Unity password in the repository.
+## What a green result means
+The repository structure and selected source-code markers passed these checks.
 
-1. On a computer with Unity Hub, sign in to the Unity account that owns the Personal license.
-2. In Unity Hub open Preferences/Settings > Licenses and activate **Get a free Personal license** if it is not already active.
-3. Locate the generated license file:
-   - Windows: `C:\ProgramData\Unity\Unity_lic.ulf`
-4. In GitHub open this repository > Settings > Secrets and variables > Actions.
-5. Add these repository secrets:
-   - `UNITY_LICENSE`: the full text of the `.ulf` license file.
-   - `UNITY_EMAIL`: the email for the Unity account.
-   - `UNITY_PASSWORD`: the Unity account password.
-6. Never paste the license file, email, or password into a commit, issue, or chat message.
+## What it does NOT mean
+This does not compile the project inside Unity and does not test gameplay in Play Mode. A real Unity Editor test is still required later. We will not label the Unity milestone complete based only on these source checks.
 
-## Run and read the result
-
-After the secrets are configured, every push to `main` and every pull request runs the Unity EditMode test workflow. You can also start it manually from the repository's Actions tab using **Unity validation** > **Run workflow**.
-
-A green workflow means Unity 2022.3.8f1 opened the project, compiled the scripts, and the included smoke tests passed. It does not prove that movement, camera feel, aiming, or combat behave correctly in Play Mode. Those still require a Play Mode test on a machine running Unity.
-
-If the workflow is red, open the failed job log and inspect the first Unity compilation or licensing error.
+Open the repository's Actions tab and select **Project integrity checks** to view the latest result.
