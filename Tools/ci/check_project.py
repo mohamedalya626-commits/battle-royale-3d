@@ -7,6 +7,7 @@ required = [
     "Assets/Scripts/Camera/OrbitCamera.cs",
     "Assets/Scripts/Combat/Health.cs",
     "Assets/Scripts/Combat/BasicRifle.cs",
+    "Assets/Scripts/Combat/Hitbox.cs",
     "Assets/Scripts/Combat/PracticeDummy.cs",
     "Assets/Scripts/Game/MatchFlow.cs",
     "Assets/Scripts/UI/SimpleCombatHUD.cs",
@@ -24,7 +25,9 @@ if missing:
 checks = {
     "Third-person movement": ("Assets/Scripts/Player/ThirdPersonMotor.cs", ["CharacterController", "sprintSpeed", "jumpHeight"]),
     "Aim and camera collision": ("Assets/Scripts/Camera/OrbitCamera.cs", ["aimDistance", "SphereCast"]),
-    "Weapon fire and reload": ("Assets/Scripts/Combat/BasicRifle.cs", ["Fire()", "Reload()"]),
+    "Weapon fire and reload": ("Assets/Scripts/Combat/BasicRifle.cs", ["Fire()", "Reload()", "IsReloading"]),
+    "Hitbox damage multipliers": ("Assets/Scripts/Combat/Hitbox.cs", ["damageMultiplier", "GetHealth"]),
+    "Practice dummy head hitbox": ("Assets/Editor/StarterSceneBuilder.cs", ["Head Hitbox (2x damage)", "damageMultiplier = 2f"]),
     "Health and damage": ("Assets/Scripts/Combat/Health.cs", ["ApplyDamage", "Restore"]),
     "Animation parameters": ("Assets/Scripts/Player/PlayerAnimatorDriver.cs", ['"Speed"', '"Grounded"', '"VerticalVelocity"']),
     "Generated test scene": ("Assets/Editor/StarterSceneBuilder.cs", ["Create Starter Test Scene", "StarterTestScene.unity"]),
