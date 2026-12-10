@@ -5,6 +5,7 @@ public class SimpleCombatHUD : MonoBehaviour
     public Health playerHealth;
     public BasicRifle rifle;
     public PlayerInventory inventory;
+    public WeaponLoadout loadout;
 
     private GUIStyle labelStyle;
 
@@ -33,9 +34,13 @@ public class SimpleCombatHUD : MonoBehaviour
                 "HP: " + Mathf.CeilToInt(playerHealth.CurrentHealth) + " / " +
                 Mathf.CeilToInt(playerHealth.maxHealth), labelStyle);
 
-        if (rifle != null)
+        BasicRifle displayedWeapon = loadout != null && loadout.ActiveWeapon != null ? loadout.ActiveWeapon : rifle;
+        if (displayedWeapon != null)
             GUI.Label(new Rect(Screen.width - 170f, Screen.height - 42f, 150f, 28f),
-                "AMMO: " + rifle.AmmoInMagazine + " / " + rifle.ReserveAmmo, labelStyle);
+                "AMMO: " + displayedWeapon.AmmoInMagazine + " / " + displayedWeapon.ReserveAmmo + "  [" + displayedWeapon.weaponName + "]", labelStyle);
+
+        if (loadout != null)
+            GUI.Label(new Rect(Screen.width - 210f, 20f, 200f, 28f), "WEAPONS: 1 / 2 / 3", labelStyle);
 
         if (inventory != null)
             GUI.Label(new Rect(20f, Screen.height - 70f, 220f, 28f),
