@@ -9,6 +9,9 @@ Target editor: **Unity 2022.3.8f1**.
 - Animation driver ready for a humanoid Animator
 - Basic health/damage component
 - Hitscan rifle with magazine, reserve ammo and reload
+- Collectible ammo, medkits, SMGs and shotguns
+- Three-slot weapon loadout with independent magazines and number-key switching
+- Duplicate weapon pickups convert to reserve ammo
 - Collectible ammo and medkits with a simple inventory
 - Medkit healing and pickup prompts
 - Center crosshair, health and ammo HUD
@@ -31,7 +34,10 @@ Target editor: **Unity 2022.3.8f1**.
 - **Right mouse button:** Aim / shoulder camera
 - **Left mouse button:** Fire
 - **Mouse wheel:** Camera zoom
-- **R:** Reload
+- **R:** Reload active weapon
+- **1 / 2 / 3:** Switch weapon slots
+- **E:** Pick up nearby loot or weapons
+- **H:** Use medkit
 
 ## Humanoid animation setup
 Add a rigged humanoid model as a child of the Player object, add an Animator, and create these Animator parameters:
