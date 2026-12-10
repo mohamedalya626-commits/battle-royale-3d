@@ -11,6 +11,10 @@ public class ThirdPersonMotor : MonoBehaviour
     public float rotationSmoothTime = 0.10f;
     public Transform cameraTransform;
 
+    public float CurrentSpeed { get; private set; }
+    public bool IsGrounded { get; private set; }
+    public float VerticalVelocity => verticalVelocity;
+
     private CharacterController controller;
     private float verticalVelocity;
     private float turnSmoothVelocity;
@@ -25,16 +29,18 @@ public class ThirdPersonMotor : MonoBehaviour
     void Update()
     {
         if (cameraTransform == null) return;
+
         float x = Input.GetAxisRaw("Horizontal");
         float z = Input.GetAxisRaw("Vertical");
-        Vector3 input = new Vector3(x, 0f, z).normalized;
+        Vector3 input = Vector3.ClampMagnitude(new Vector3(x, 0f, z), 1f);
+        IsGrounded = controller.isGrounded;
 
-        if (controller.isGrounded && verticalVelocity < 0f)
-            verticalVelocity = -2f;
-        if (controller.isGrounded && Input.GetButtonDown("Jump"))
+        if (IsGrounded && verticalVelocity < 0f) verticalVelocity = -2f;
+        if (IsGrounded && Input.GetButtonDown("Jump"))
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
         verticalVelocity += gravity * Time.deltaTime;
 
+        CurrentSpeed = 0f;
         if (input.sqrMagnitude > 0.01f)
         {
             float targetAngle = Mathf.Atan2(input.x, input.z) * Mathf.Rad2Deg
@@ -42,10 +48,15 @@ public class ThirdPersonMotor : MonoBehaviour
             float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle,
                 ref turnSmoothVelocity, rotationSmoothTime);
             transform.rotation = Quaternion.Euler(0f, angle, 0f);
-            Vector3 moveDirection = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
-            float speed = Input.GetKey(KeyCode.LeftShift) ? sprintSpeed : walkSpeed;
-            controller.Move(moveDirection.normalized * speed * Time.deltaTime);
+
+            Vector3 direction = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+            bool sprinting = Input.GetKey(KeyCode.LeftShift);
+            float speed = sprinting ? sprintSpeed : walkSpeed;
+            CurrentSpeed = speed * input.magnitude;
+            controller.Move(direction.normalized * CurrentSpeed * Time.deltaTime);
         }
+
         controller.Move(Vector3.up * verticalVelocity * Time.deltaTime);
+        IsGrounded = controller.isGrounded;
     }
 }
