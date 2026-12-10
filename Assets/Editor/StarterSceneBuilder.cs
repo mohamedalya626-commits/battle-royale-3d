@@ -1,0 +1,67 @@
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public static class StarterSceneBuilder
+{
+    [MenuItem("Tools/Battle Royale/Create Starter Test Scene")]
+    public static void CreateScene()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+        GameObject lightObject = new GameObject("Directional Light");
+        Light light = lightObject.AddComponent<Light>();
+        light.type = LightType.Directional;
+        light.intensity = 1.1f;
+        lightObject.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+
+        GameObject floor = GameObject.CreatePrimitive(PrimitiveType.Plane);
+        floor.name = "Ground";
+        floor.transform.localScale = new Vector3(12f, 1f, 12f);
+
+        GameObject player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        player.name = "Player";
+        player.tag = "Player";
+        player.transform.position = new Vector3(0f, 1f, 0f);
+        Object.DestroyImmediate(player.GetComponent<CapsuleCollider>());
+        CharacterController cc = player.AddComponent<CharacterController>();
+        cc.height = 2f;
+        cc.radius = 0.45f;
+        cc.center = new Vector3(0f, 1f, 0f);
+        player.AddComponent<ThirdPersonMotor>();
+        player.AddComponent<Health>();
+
+        GameObject cameraObject = new GameObject("Main Camera");
+        cameraObject.tag = "MainCamera";
+        Camera cam = cameraObject.AddComponent<Camera>();
+        cam.fieldOfView = 65f;
+        cameraObject.AddComponent<AudioListener>();
+        OrbitCamera orbit = cameraObject.AddComponent<OrbitCamera>();
+        orbit.target = player.transform;
+        player.GetComponent<ThirdPersonMotor>().cameraTransform = cameraObject.transform;
+
+        GameObject weapon = new GameObject("Basic Rifle");
+        weapon.transform.SetParent(player.transform);
+        weapon.transform.localPosition = new Vector3(0.35f, 1.2f, 0.4f);
+        BasicRifle rifle = weapon.AddComponent<BasicRifle>();
+        rifle.aimCamera = cam;
+
+        GameObject dummy = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        dummy.name = "Practice Dummy";
+        dummy.transform.position = new Vector3(0f, 1f, 12f);
+        dummy.transform.localScale = new Vector3(1.2f, 2f, 0.7f);
+        dummy.AddComponent<Health>();
+        dummy.AddComponent<PracticeDummy>();
+
+        new GameObject("Match Flow").AddComponent<MatchFlow>();
+        if (!AssetDatabase.IsValidFolder("Assets/Scenes"))
+            AssetDatabase.CreateFolder("Assets", "Scenes");
+        EditorSceneManager.SaveScene(scene, "Assets/Scenes/StarterTestScene.unity");
+        Selection.activeGameObject = player;
+        Debug.Log("Starter Test Scene created. Open Assets/Scenes/StarterTestScene.unity and press Play.");
+    }
+}
+#endif
