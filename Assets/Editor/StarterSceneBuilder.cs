@@ -52,10 +52,15 @@ public static class StarterSceneBuilder
         BasicRifle rifle = weapon.AddComponent<BasicRifle>();
         rifle.aimCamera = cam;
         rifle.inventory = inventory;
+        WeaponLoadout loadout = player.AddComponent<WeaponLoadout>();
+        loadout.aimCamera = cam;
+        loadout.inventory = inventory;
+        loadout.startingWeapon = rifle;
         SimpleCombatHUD hud = cameraObject.AddComponent<SimpleCombatHUD>();
         hud.playerHealth = playerHealth;
         hud.rifle = rifle;
         hud.inventory = inventory;
+        hud.loadout = loadout;
 
         GameObject dummy = GameObject.CreatePrimitive(PrimitiveType.Cube);
         dummy.name = "Practice Dummy";
@@ -76,6 +81,8 @@ public static class StarterSceneBuilder
             new Vector3(-2f, 0.65f, 3f));
         CreateLootPickup("Medkit Pickup", LootPickup.LootType.Medkit, 1,
             new Vector3(2f, 0.65f, 3f));
+        CreateWeaponPickup("SMG Pickup", WeaponPickup.WeaponType.SMG, new Vector3(-3f, 0.6f, 6f));
+        CreateWeaponPickup("Shotgun Pickup", WeaponPickup.WeaponType.Shotgun, new Vector3(3f, 0.6f, 6f));
 
         new GameObject("Match Flow").AddComponent<MatchFlow>();
         if (!AssetDatabase.IsValidFolder("Assets/Scenes"))
@@ -83,6 +90,17 @@ public static class StarterSceneBuilder
         EditorSceneManager.SaveScene(scene, "Assets/Scenes/StarterTestScene.unity");
         Selection.activeGameObject = player;
         Debug.Log("Starter Test Scene created. Open Assets/Scenes/StarterTestScene.unity and press Play.");
+    }
+
+    private static void CreateWeaponPickup(string objectName, WeaponPickup.WeaponType type, Vector3 position)
+    {
+        GameObject pickup = GameObject.CreatePrimitive(type == WeaponPickup.WeaponType.SMG ? PrimitiveType.Capsule : PrimitiveType.Cylinder);
+        pickup.name = objectName;
+        pickup.transform.position = position;
+        pickup.transform.localScale = new Vector3(0.45f, 0.35f, 0.9f);
+        pickup.GetComponent<Collider>().isTrigger = true;
+        WeaponPickup weaponPickup = pickup.AddComponent<WeaponPickup>();
+        weaponPickup.weaponType = type;
     }
 
     private static void CreateLootPickup(string objectName, LootPickup.LootType type,
