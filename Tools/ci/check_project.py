@@ -30,7 +30,7 @@ checks = {
     "Third-person movement": ("Assets/Scripts/Player/ThirdPersonMotor.cs", ["CharacterController", "sprintSpeed", "jumpHeight"]),
     "Aim and camera collision": ("Assets/Scripts/Camera/OrbitCamera.cs", ["aimDistance", "SphereCast"]),
     "Weapon fire and reserve ammo": ("Assets/Scripts/Combat/BasicRifle.cs", ["Fire()", "Reload()", "ReserveAmmo", "TrySpendAmmo", "Configure("]),
-    "Weapon switching and pickup": ("Assets/Scripts/Combat/WeaponLoadout.cs", ["AddWeapon(", "SelectWeapon(", "KeyCode.Alpha1", "KeyCode.Alpha2", "KeyCode.Alpha3"]),
+    "Weapon switching and pickup": ("Assets/Scripts/Combat/WeaponLoadout.cs", ["AddWeapon(", "SelectWeapon(", "bonusAmmo", "KeyCode.Alpha1", "KeyCode.Alpha2", "KeyCode.Alpha3"]),
     "World weapon pickup": ("Assets/Scripts/World/WeaponPickup.cs", ["OnTriggerEnter", "KeyCode.E", "AddWeapon(weaponType)"]),
     "Player inventory and medkits": ("Assets/Scripts/Player/PlayerInventory.cs", ["AddAmmo", "AddMedkits", "TryUseMedkit", "KeyCode.H", "TrySpendAmmo"]),
     "Loot pickup interaction": ("Assets/Scripts/World/LootPickup.cs", ["OnTriggerEnter", "KeyCode.E", "Collect()"]),
