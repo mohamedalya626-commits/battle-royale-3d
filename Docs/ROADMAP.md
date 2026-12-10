@@ -17,7 +17,10 @@
 - [ ] Tune camera shoulder position and collision against real level geometry
 
 ## Phase 2 — Combat
-- [ ] Weapon data/configuration
+- [x] Configured SMG and shotgun weapon profiles
+- [x] Three-slot weapon loadout and weapon pickups
+- [x] Independent magazines with shared reserve-ammo inventory
+- [ ] Weapon data/configuration assets (ScriptableObjects)
 - [ ] Fire/reload feedback, muzzle flash and impact effects
 - [x] Head/body hit zones and configurable damage multipliers
 - [ ] Health UI and ammo UI polish
@@ -26,6 +29,7 @@
 - [ ] Lobby and match start
 - [ ] Spawn points and player spawning
 - [x] Ammo and medkit pickups with a basic player inventory
+- [x] SMG and shotgun world pickups and weapon switching
 - [x] Reserve-ammo reload and medkit healing
 - [ ] Shrinking safe zone
 - [ ] Elimination and spectating
