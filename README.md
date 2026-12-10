@@ -8,7 +8,9 @@ Target editor: **Unity 2022.3.8f1**.
 - Orbit camera with shoulder aim mode, zoom and basic collision avoidance
 - Animation driver ready for a humanoid Animator
 - Basic health/damage component
-- Hitscan rifle with magazine and reload
+- Hitscan rifle with magazine, reserve ammo and reload
+- Collectible ammo and medkits with a simple inventory
+- Medkit healing and pickup prompts
 - Center crosshair, health and ammo HUD
 - Damageable practice dummy
 - Match state skeleton
