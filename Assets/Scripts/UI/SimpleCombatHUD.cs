@@ -4,6 +4,7 @@ public class SimpleCombatHUD : MonoBehaviour
 {
     public Health playerHealth;
     public BasicRifle rifle;
+    public PlayerInventory inventory;
 
     private GUIStyle labelStyle;
 
@@ -34,7 +35,11 @@ public class SimpleCombatHUD : MonoBehaviour
 
         if (rifle != null)
             GUI.Label(new Rect(Screen.width - 170f, Screen.height - 42f, 150f, 28f),
-                "AMMO: " + rifle.AmmoInMagazine, labelStyle);
+                "AMMO: " + rifle.AmmoInMagazine + " / " + rifle.ReserveAmmo, labelStyle);
+
+        if (inventory != null)
+            GUI.Label(new Rect(20f, Screen.height - 70f, 220f, 28f),
+                "MEDKITS: " + inventory.Medkits + " (H to use)", labelStyle);
 
         if (Input.GetMouseButton(1))
             GUI.Label(new Rect(centerX + 18f, centerY + 12f, 100f, 24f), "AIM", labelStyle);
