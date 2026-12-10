@@ -32,7 +32,8 @@ public static class StarterSceneBuilder
         cc.radius = 0.45f;
         cc.center = new Vector3(0f, 1f, 0f);
         player.AddComponent<ThirdPersonMotor>();
-        player.AddComponent<Health>();
+        player.AddComponent<PlayerAnimatorDriver>();
+        Health playerHealth = player.AddComponent<Health>();
 
         GameObject cameraObject = new GameObject("Main Camera");
         cameraObject.tag = "MainCamera";
@@ -48,6 +49,9 @@ public static class StarterSceneBuilder
         weapon.transform.localPosition = new Vector3(0.35f, 1.2f, 0.4f);
         BasicRifle rifle = weapon.AddComponent<BasicRifle>();
         rifle.aimCamera = cam;
+        SimpleCombatHUD hud = cameraObject.AddComponent<SimpleCombatHUD>();
+        hud.playerHealth = playerHealth;
+        hud.rifle = rifle;
 
         GameObject dummy = GameObject.CreatePrimitive(PrimitiveType.Cube);
         dummy.name = "Practice Dummy";
