@@ -22,6 +22,11 @@ public class PlayerInventory : MonoBehaviour
         Medkits = Mathf.Clamp(startingMedkits, 0, maxMedkits);
     }
 
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.H)) TryUseMedkit();
+    }
+
     public int AddAmmo(int amount)
     {
         int accepted = Mathf.Clamp(amount, 0, maxReserveAmmo - ReserveAmmo);
