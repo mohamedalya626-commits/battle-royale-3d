@@ -60,6 +60,14 @@ public static class StarterSceneBuilder
         dummy.AddComponent<Health>();
         dummy.AddComponent<PracticeDummy>();
 
+        GameObject head = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        head.name = "Head Hitbox (2x damage)";
+        head.transform.SetParent(dummy.transform);
+        head.transform.localPosition = new Vector3(0f, 1.05f, 0f);
+        head.transform.localScale = Vector3.one * 0.45f;
+        Hitbox headHitbox = head.AddComponent<Hitbox>();
+        headHitbox.damageMultiplier = 2f;
+
         new GameObject("Match Flow").AddComponent<MatchFlow>();
         if (!AssetDatabase.IsValidFolder("Assets/Scenes"))
             AssetDatabase.CreateFolder("Assets", "Scenes");
