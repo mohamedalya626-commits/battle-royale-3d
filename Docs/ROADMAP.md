@@ -19,7 +19,7 @@
 ## Phase 2 — Combat
 - [ ] Weapon data/configuration
 - [ ] Fire/reload feedback, muzzle flash and impact effects
-- [ ] Head/body hit zones and damage multipliers
+- [x] Head/body hit zones and configurable damage multipliers
 - [ ] Health UI and ammo UI polish
 
 ## Phase 3 — Battle Royale loop
