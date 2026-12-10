@@ -30,7 +30,7 @@ public static class StarterSceneBuilder
         CharacterController cc = player.AddComponent<CharacterController>();
         cc.height = 2f;
         cc.radius = 0.45f;
-        cc.center = new Vector3(0f, 1f, 0f);
+        cc.center = Vector3.zero;
         player.AddComponent<ThirdPersonMotor>();
         player.AddComponent<PlayerAnimatorDriver>();
         Health playerHealth = player.AddComponent<Health>();
