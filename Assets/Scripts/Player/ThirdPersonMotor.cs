@@ -41,19 +41,28 @@ public class ThirdPersonMotor : MonoBehaviour
         verticalVelocity += gravity * Time.deltaTime;
 
         CurrentSpeed = 0f;
+        bool aiming = Input.GetMouseButton(1);
+        float cameraYaw = cameraTransform.eulerAngles.y;
+
         if (input.sqrMagnitude > 0.01f)
         {
-            float targetAngle = Mathf.Atan2(input.x, input.z) * Mathf.Rad2Deg
-                                + cameraTransform.eulerAngles.y;
-            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle,
+            float moveAngle = Mathf.Atan2(input.x, input.z) * Mathf.Rad2Deg + cameraYaw;
+            float facingAngle = aiming ? cameraYaw : moveAngle;
+            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, facingAngle,
                 ref turnSmoothVelocity, rotationSmoothTime);
             transform.rotation = Quaternion.Euler(0f, angle, 0f);
 
-            Vector3 direction = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
-            bool sprinting = Input.GetKey(KeyCode.LeftShift);
+            Vector3 direction = Quaternion.Euler(0f, moveAngle, 0f) * Vector3.forward;
+            bool sprinting = !aiming && Input.GetKey(KeyCode.LeftShift);
             float speed = sprinting ? sprintSpeed : walkSpeed;
             CurrentSpeed = speed * input.magnitude;
             controller.Move(direction.normalized * CurrentSpeed * Time.deltaTime);
+        }
+        else if (aiming)
+        {
+            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, cameraYaw,
+                ref turnSmoothVelocity, rotationSmoothTime);
+            transform.rotation = Quaternion.Euler(0f, angle, 0f);
         }
 
         controller.Move(Vector3.up * verticalVelocity * Time.deltaTime);
