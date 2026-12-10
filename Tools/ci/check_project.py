@@ -3,6 +3,8 @@ import sys
 
 required = [
     "Assets/Scripts/Player/ThirdPersonMotor.cs",
+    "Assets/Scripts/Player/PlayerInventory.cs",
+    "Assets/Scripts/World/LootPickup.cs",
     "Assets/Scripts/Player/PlayerAnimatorDriver.cs",
     "Assets/Scripts/Camera/OrbitCamera.cs",
     "Assets/Scripts/Combat/Health.cs",
@@ -25,7 +27,10 @@ if missing:
 checks = {
     "Third-person movement": ("Assets/Scripts/Player/ThirdPersonMotor.cs", ["CharacterController", "sprintSpeed", "jumpHeight"]),
     "Aim and camera collision": ("Assets/Scripts/Camera/OrbitCamera.cs", ["aimDistance", "SphereCast"]),
-    "Weapon fire and reload": ("Assets/Scripts/Combat/BasicRifle.cs", ["Fire()", "Reload()", "IsReloading"]),
+    "Weapon fire and reserve ammo": ("Assets/Scripts/Combat/BasicRifle.cs", ["Fire()", "Reload()", "ReserveAmmo", "TrySpendAmmo"]),
+    "Player inventory and medkits": ("Assets/Scripts/Player/PlayerInventory.cs", ["AddAmmo", "AddMedkits", "TryUseMedkit"]),
+    "Loot pickup interaction": ("Assets/Scripts/World/LootPickup.cs", ["OnTriggerEnter", "KeyCode.E", "Collect()"]),
+    "Starter loot spawns": ("Assets/Editor/StarterSceneBuilder.cs", ["Rifle Ammo Pickup", "Medkit Pickup"]),
     "Hitbox damage multipliers": ("Assets/Scripts/Combat/Hitbox.cs", ["damageMultiplier", "GetHealth"]),
     "Practice dummy head hitbox": ("Assets/Editor/StarterSceneBuilder.cs", ["Head Hitbox (2x damage)", "damageMultiplier = 2f"]),
     "Health and damage": ("Assets/Scripts/Combat/Health.cs", ["ApplyDamage", "Restore"]),
