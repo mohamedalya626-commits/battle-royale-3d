@@ -28,7 +28,7 @@ checks = {
     "Third-person movement": ("Assets/Scripts/Player/ThirdPersonMotor.cs", ["CharacterController", "sprintSpeed", "jumpHeight"]),
     "Aim and camera collision": ("Assets/Scripts/Camera/OrbitCamera.cs", ["aimDistance", "SphereCast"]),
     "Weapon fire and reserve ammo": ("Assets/Scripts/Combat/BasicRifle.cs", ["Fire()", "Reload()", "ReserveAmmo", "TrySpendAmmo"]),
-    "Player inventory and medkits": ("Assets/Scripts/Player/PlayerInventory.cs", ["AddAmmo", "AddMedkits", "TryUseMedkit"]),
+    "Player inventory and medkits": ("Assets/Scripts/Player/PlayerInventory.cs", ["AddAmmo", "AddMedkits", "TryUseMedkit", "KeyCode.H", "TrySpendAmmo"]),
     "Loot pickup interaction": ("Assets/Scripts/World/LootPickup.cs", ["OnTriggerEnter", "KeyCode.E", "Collect()"]),
     "Starter loot spawns": ("Assets/Editor/StarterSceneBuilder.cs", ["Rifle Ammo Pickup", "Medkit Pickup"]),
     "Hitbox damage multipliers": ("Assets/Scripts/Combat/Hitbox.cs", ["damageMultiplier", "GetHealth"]),
